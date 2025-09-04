@@ -1,3 +1,4 @@
+/** biome-ignore-all lint/suspicious/noUnknownAtRules: <explanation> */
 @import url("https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&display=swap");
 @import "tailwindcss";
 @import "tw-animate-css";
@@ -124,12 +125,11 @@ body {
 	}
 }
 
-
 /* custom colors */
 
-@theme{
+@theme {
 	--color-bg-primary: #232333;
-	--color-card-dark-bg: #2B2C40;
-	--color-light-gray: #CFCFDA;
-	--color-dark-gray: #777787
+	--color-card-dark-bg: #2b2c40;
+	--color-light-gray: #cfcfda;
+	--color-dark-gray: #777787;
 }

@@ -9,16 +9,32 @@ import { Link } from 'react-router';
 const SignIn = () => {
 	return (
 		<section className='relative w-full h-screen bg-white dark:bg-[var(--color-bg-primary)] flex items-center justify-center'>
-			<ThemeToggle />
-			{/* dotted grids */}
-			<div className='w-full max-w-md rounded-md dark:border-gray-900 shadow p-10 bg-white dark:bg-[var(--color-card-dark-bg)]'>
+			{/* Top right dotted grid */}
+			<div
+				className='hidden sm:block sm:absolute sm:top-[14%] sm:right-[34%] w-40 h-40 text-[var(--color-light-gray)]'
+				style={{
+					backgroundSize: '25px 25px',
+					backgroundImage: 'radial-gradient(currentColor 2px, transparent 1px)',
+				}}
+			/>
+
+			{/* Bottom left dotted grid */}
+			<div
+				className='hidden sm:block sm:absolute sm:bottom-[13%] sm:left-[36%] w-40 h-40 text-[var(--color-light-gray)] bg-[#2D2D3D] rounded-md'
+				style={{
+					backgroundSize: '25px 25px',
+					backgroundImage: 'radial-gradient(currentColor 2px, transparent 1px)',
+				}}
+			/>
+			<div className='w-full z-50 max-w-md rounded-md dark:border-gray-900 shadow p-10 bg-white dark:bg-[var(--color-card-dark-bg)]'>
 				{/* upper section */}
-				<div className='flex justify-center items-center gap-1'>
+				<div className='flex justify-center items-center gap-2'>
 					<p className='-rotate-90 text-gray-800 dark:text-[var(--color-light-gray)]'>
 						{' '}
 						<TrendingDown className='size-10' />{' '}
 					</p>
 					<h1 className='font-medium text-3xl text-gray-800 dark:text-[var(--color-light-gray)]'>Linkboss</h1>
+					<ThemeToggle />
 				</div>
 
 				{/* middle section */}
