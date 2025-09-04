@@ -3,7 +3,7 @@ import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Input } from '@/components/ui/input';
 import { Eye, TrendingDown } from 'lucide-react';
-import { FaFacebook, FaGithub, FaGoogle, FaTwitter } from 'react-icons/fa';
+import { FaGoogle } from 'react-icons/fa';
 import { Link } from 'react-router';
 
 const SignIn = () => {
@@ -11,7 +11,7 @@ const SignIn = () => {
 		<section className='relative w-full h-screen bg-white dark:bg-[var(--color-bg-primary)] flex items-center justify-center'>
 			{/* Top right dotted grid */}
 			<div
-				className='hidden sm:block sm:absolute sm:top-[14%] sm:right-[34%] w-40 h-40 text-[var(--color-light-gray)]'
+				className='hidden sm:block sm:absolute sm:top-[12%] sm:right-[35%] w-40 h-40 text-[var(--color-light-gray)]'
 				style={{
 					backgroundSize: '25px 25px',
 					backgroundImage: 'radial-gradient(currentColor 2px, transparent 1px)',
@@ -20,7 +20,7 @@ const SignIn = () => {
 
 			{/* Bottom left dotted grid */}
 			<div
-				className='hidden sm:block sm:absolute sm:bottom-[13%] sm:left-[36%] w-40 h-40 text-[var(--color-light-gray)] bg-[#2D2D3D] rounded-md'
+				className='hidden sm:block sm:absolute sm:bottom-[12%] sm:left-[37%] w-40 h-40 text-[var(--color-light-gray)] bg-[#2D2D3D] rounded-md'
 				style={{
 					backgroundSize: '25px 25px',
 					backgroundImage: 'radial-gradient(currentColor 2px, transparent 1px)',
@@ -95,19 +95,11 @@ const SignIn = () => {
 
 						{/* social provider icons */}
 
-						<div className='flex items-center justify-center gap-3'>
-							<p>
-								<FaFacebook size={20} className='text-blue-800' />
-							</p>
-							<p>
-								<FaTwitter size={20} className='text-blue-600' />
-							</p>
-							<p>
-								<FaGithub size={20} className='text-black' />
-							</p>
-							<p>
-								<FaGoogle size={20} className='text-red-500' />
-							</p>
+						<div className=''>
+							<Button className='w-full p-6 rounded-md bg-primary dark:bg-[var(--color-light-gray)] text-primary-foreground dark:text-gray-800 font-medium'>
+								<span>Continue With Google</span>
+								<FaGoogle size={20} className='' />
+							</Button>
 						</div>
 					</div>
 				</div>
