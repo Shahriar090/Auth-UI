@@ -6,14 +6,19 @@ import { lazy, Suspense } from 'react';
 import { FaGoogle } from 'react-icons/fa';
 import { Link } from 'react-router';
 const ThemeToggle = lazy(() => import('@/components/ThemeToggle/ThemeToggle'));
+
 const SignIn = () => {
 	return (
 		<section className='relative w-full h-screen bg-white dark:bg-[var(--color-bg-primary)] flex items-center justify-center'>
+			{/* Dotted BG Start */}
+
 			{/* Top right dotted grid */}
 			<div className='hidden sm:block sm:absolute sm:top-[12%] sm:right-[35%] w-40 h-40 text-[var(--color-light-gray)] dotted-grid' />
 
 			{/* Bottom left dotted grid */}
 			<div className='hidden sm:block sm:absolute sm:bottom-[12%] sm:left-[37%] w-40 h-40 text-[var(--color-light-gray)] bg-[#2D2D3D] rounded-md dotted-grid' />
+
+			{/* Dotted BG End */}
 
 			<div className='w-full z-50 max-w-md rounded-md dark:border-gray-900 shadow p-10 bg-white dark:bg-[var(--color-card-dark-bg)]'>
 				{/* upper section */}

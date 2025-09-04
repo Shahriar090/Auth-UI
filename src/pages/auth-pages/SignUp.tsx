@@ -10,23 +10,16 @@ const ThemeToggle = lazy(() => import('@/components/ThemeToggle/ThemeToggle'));
 const SignUp = () => {
 	return (
 		<section className='relative w-full h-screen bg-white dark:bg-[var(--color-bg-primary)] flex items-center justify-center'>
+			{/* Dotted Grid Start */}
+
 			{/* Top right dotted grid */}
-			<div
-				className='hidden sm:block sm:absolute sm:top-[5%] sm:right-[35%] w-40 h-40 text-[var(--color-light-gray)]'
-				style={{
-					backgroundSize: '25px 25px',
-					backgroundImage: 'radial-gradient(currentColor 2px, transparent 1px)',
-				}}
-			/>
+			<div className='hidden sm:block sm:absolute sm:top-[5%] sm:right-[35%] w-40 h-40 text-[var(--color-light-gray)] dotted-grid' />
 
 			{/* Bottom left dotted grid */}
-			<div
-				className='hidden sm:block sm:absolute sm:bottom-[5%] sm:left-[37%] w-40 h-40 text-[var(--color-light-gray)] bg-[#2D2D3D] rounded-md'
-				style={{
-					backgroundSize: '25px 25px',
-					backgroundImage: 'radial-gradient(currentColor 2px, transparent 1px)',
-				}}
-			/>
+			<div className='hidden sm:block sm:absolute sm:bottom-[5%] sm:left-[37%] w-40 h-40 text-[var(--color-light-gray)] bg-[#2D2D3D] rounded-md dotted-grid' />
+
+			{/* Dotted Grid End */}
+
 			<div className='w-full z-50 max-w-md rounded-md dark:border-gray-900 shadow p-10 bg-white dark:bg-[var(--color-card-dark-bg)]'>
 				{/* upper section */}
 				<div className='flex justify-center items-center gap-2'>
