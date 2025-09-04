@@ -133,3 +133,9 @@ body {
 	--color-light-gray: #cfcfda;
 	--color-dark-gray: #777787;
 }
+
+/* dotted grid styles */
+.dotted-grid{
+	background-size: 25px 25px;
+	background-image: radial-gradient(currentcolor 2px, transparent 1px);
+}

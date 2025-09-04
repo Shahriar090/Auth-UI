@@ -1,10 +1,11 @@
-import ThemeToggle from '@/components/ThemeToggle/ThemeToggle';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Input } from '@/components/ui/input';
 import { Eye, TrendingDown } from 'lucide-react';
+import { lazy, Suspense } from 'react';
 import { FaGoogle } from 'react-icons/fa';
 import { Link } from 'react-router';
+const ThemeToggle = lazy(() => import('@/components/ThemeToggle/ThemeToggle'));
 
 const SignUp = () => {
 	return (
@@ -34,7 +35,9 @@ const SignUp = () => {
 						<TrendingDown className='size-10' />{' '}
 					</p>
 					<h1 className='font-medium text-3xl text-gray-800 dark:text-[var(--color-light-gray)]'>Linkboss</h1>
-					<ThemeToggle />
+					<Suspense fallback={<div>Loading Themes...</div>}>
+						<ThemeToggle />
+					</Suspense>
 				</div>
 
 				{/* middle section */}
