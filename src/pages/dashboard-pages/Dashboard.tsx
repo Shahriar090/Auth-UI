@@ -1,3 +1,4 @@
+import Sidebar from '@/components/dashboard/Sidebar';
 import Navbar from '@/components/navbar/Navbar';
 import { Outlet } from 'react-router';
 
@@ -6,7 +7,7 @@ const Dashboard = () => {
 		<section>
 			<Navbar title='Navbar' />
 			<div>
-				<h1>sidebar</h1>
+				<Sidebar />
 				<Outlet />
 			</div>
 		</section>
