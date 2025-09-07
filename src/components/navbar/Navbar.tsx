@@ -3,7 +3,7 @@ import SheetMenu from '../dashboard/SheetMenu';
 import UserNav from '../dashboard/UserNav';
 
 interface NavbarProps {
-	title: string;
+	title?: string;
 }
 const Navbar = ({ title }: NavbarProps) => {
 	return (
