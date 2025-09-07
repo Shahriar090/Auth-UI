@@ -1,5 +1,6 @@
 import SignIn from '@/pages/auth-pages/SignIn';
 import SignUp from '@/pages/auth-pages/SignUp';
+import Dashboard from '@/pages/dashboard-pages/Dashboard';
 import { createBrowserRouter, Navigate, type RouteObject } from 'react-router';
 
 const routes: RouteObject[] = [
@@ -14,6 +15,16 @@ const routes: RouteObject[] = [
 	{
 		path: 'sign-in',
 		element: <SignIn />,
+	},
+	{
+		path: '/dashboard',
+		element: <Dashboard />,
+		children: [
+			{
+				path: 'account',
+				element: <div>User account</div>,
+			},
+		],
 	},
 ];
 

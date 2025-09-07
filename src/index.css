@@ -135,7 +135,7 @@ body {
 }
 
 /* dotted grid styles */
-.dotted-grid{
+.dotted-grid {
 	background-size: 25px 25px;
 	background-image: radial-gradient(currentcolor 2px, transparent 1px);
 }
