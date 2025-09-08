@@ -1,4 +1,5 @@
 import Sidebar from '@/components/dashboard/Sidebar';
+import Footer from '@/components/footer/Footer';
 import { useSidebar } from '@/hooks/useSidebar';
 import { useStore } from '@/hooks/useStore';
 import { cn } from '@/lib/utils';
@@ -10,8 +11,7 @@ const Dashboard = () => {
 	const { getOpenState } = sidebar;
 
 	return (
-		<section>
-			{/* <Navbar /> */}
+		<>
 			<Sidebar />
 			<main
 				className={cn(
@@ -20,7 +20,14 @@ const Dashboard = () => {
 				)}>
 				<Outlet />
 			</main>
-		</section>
+			<footer
+				className={cn(
+					'transition-[margin-left] ease-in-out duration-300',
+					!getOpenState() ? 'lg:ml-[90px]' : 'lg:ml-72',
+				)}>
+				<Footer />
+			</footer>
+		</>
 	);
 };
 
