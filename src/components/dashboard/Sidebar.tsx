@@ -11,6 +11,7 @@ const Sidebar = () => {
 	const sidebar = useStore(useSidebar, (x) => x);
 	if (!sidebar) return null;
 	const { isOpen, toggleOpen, getOpenState, setIsHover } = sidebar;
+
 	return (
 		<aside
 			className={cn(
