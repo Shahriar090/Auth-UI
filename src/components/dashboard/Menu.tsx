@@ -120,7 +120,7 @@ const Menu = ({ isOpen }: MenuProps) => {
 							!isTransitioning && 'translate-x-0 opacity-100 scale-100',
 						)}>
 						{menuList.map(({ groupLabel, menus }, index) => (
-							<li className={cn('w-full', index > 0 ? 'pt-8' : '')} key={groupLabel || `menu-group-${index}`}>
+							<li className={cn('w-full', index > 0 ? 'pt-0' : '')} key={groupLabel || `menu-group-${index}`}>
 								{(isOpen && groupLabel) || isOpen === undefined ? (
 									<p className='text-sm font-medium text-muted-foreground px-4 pb-2 max-w-[248px] truncate'>
 										{groupLabel}
@@ -139,9 +139,17 @@ const Menu = ({ isOpen }: MenuProps) => {
 										</Tooltip>
 									</TooltipProvider>
 								) : (
-									<p className='pb-2' />
+									<p className='pb-0' />
 								)}
-								{menus.map(({ href, label, icon: Icon, active, submenus }) => {
+								{menus.map(({ href, label, icon: Icon, active, submenus, component }) => {
+									if (component) {
+										return (
+											<div key={label} className='pt-2'>
+												{component}
+											</div>
+										);
+									}
+
 									// Handle "Go to Main menu" special case
 									if (label === 'Go to Main menu') {
 										return (
@@ -261,6 +269,7 @@ const Menu = ({ isOpen }: MenuProps) => {
 								})}
 							</li>
 						))}
+
 						{/* Signout button - only show on Primary menu */}
 						{isMainMenu && (
 							<li className='w-full grow flex items-end'>

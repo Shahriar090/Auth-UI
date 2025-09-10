@@ -1,3 +1,5 @@
+import SiteSelector from '@/components/dashboard/SiteSelector';
+import ToolsSelector from '@/components/dashboard/ToolsSelector';
 import {
 	Archive,
 	BarChart3,
@@ -21,6 +23,7 @@ import {
 	Video,
 	Zap,
 } from 'lucide-react';
+import type React from 'react';
 
 type Submenu = {
 	href: string;
@@ -35,6 +38,7 @@ type Menu = {
 	active?: boolean;
 	icon: LucideIcon;
 	submenus?: Submenu[];
+	component?: React.ReactNode; // for rendering components
 };
 
 type Group = {
@@ -66,6 +70,18 @@ export function getPrimaryMenuList(_pathname: string): Group[] {
 					href: '/sites/add',
 					label: 'Add Site',
 					icon: Plus,
+				},
+				{
+					href: '',
+					label: 'Sidebar Selector',
+					icon: Plus,
+					component: <SiteSelector />,
+				},
+				{
+					href: '',
+					label: 'Tools Selector',
+					icon: Plus,
+					component: <ToolsSelector />,
 				},
 			],
 		},
@@ -224,6 +240,21 @@ export function getSiteMenuList(_pathname: string, siteName: string): Group[] {
 					icon: Search,
 				},
 			],
+		},
+	];
+}
+
+// NEW => Sidebar Components
+
+export function getSidebarComponents() {
+	return [
+		{
+			id: 'siteSelector',
+			component: <SiteSelector />,
+		},
+		{
+			id: 'toolsSelector',
+			component: <ToolsSelector />,
 		},
 	];
 }
