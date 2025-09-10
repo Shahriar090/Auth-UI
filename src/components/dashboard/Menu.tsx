@@ -25,24 +25,51 @@ const Menu = ({ isOpen }: MenuProps) => {
 	const currentSiteFromUrl = isCurrentPageSitePage ? pathname.split('/dashboard/')[1]?.split('/')[0] : null;
 
 	// Automatically show site menu when on a site page (only if user hasn't manually navigated)
+	// useEffect(() => {
+	// 	if (!siteStore) return;
+
+	// 	const { sites, isMainMenu, userManuallyNavigated, setSelectedSite } = siteStore;
+
+	// 	// Don't auto-switch if user has manually navigated
+	// 	if (userManuallyNavigated) return;
+
+	// 	// Find the site object for the current site
+	// 	const currentSite = currentSiteFromUrl
+	// 		? sites.find((site) => site.name.toLowerCase() === currentSiteFromUrl.toLowerCase())
+	// 		: null;
+
+	// 	// Only auto-switch to site menu on initial page load for site pages
+	// 	if (isCurrentPageSitePage && currentSite && isMainMenu) {
+	// 		setSelectedSite(currentSite);
+	// 	}
+	// }, [isCurrentPageSitePage, currentSiteFromUrl, siteStore]);
+
+	// new useEffect logic
 	useEffect(() => {
 		if (!siteStore) return;
 
-		const { sites, isMainMenu, userManuallyNavigated, setSelectedSite } = siteStore;
+		const { sites, isMainMenu, setSelectedSite, goToMainMenu } = siteStore;
 
-		// Don't auto-switch if user has manually navigated
-		if (userManuallyNavigated) return;
+		if (isCurrentPageSitePage && currentSiteFromUrl) {
+			// We're on a site page - ensure we show the correct site menu
+			const currentSite = sites.find((site) => site.name.toLowerCase() === currentSiteFromUrl.toLowerCase());
 
-		// Find the site object for the current site
-		const currentSite = currentSiteFromUrl
-			? sites.find((site) => site.name.toLowerCase() === currentSiteFromUrl.toLowerCase())
-			: null;
-
-		// Only auto-switch to site menu on initial page load for site pages
-		if (isCurrentPageSitePage && currentSite && isMainMenu) {
-			setSelectedSite(currentSite);
+			if (currentSite) {
+				// If we're currently showing main menu or wrong site menu, switch to correct site menu
+				if (isMainMenu || siteStore.selectedSite?.name.toLowerCase() !== currentSiteFromUrl.toLowerCase()) {
+					setSelectedSite(currentSite);
+				}
+			} else if (!isMainMenu) {
+				// Site not found but we're showing site menu - go back to main menu
+				goToMainMenu();
+			}
+		} else {
+			// We're not on a site page - ensure we show main menu
+			if (!isMainMenu) {
+				goToMainMenu();
+			}
 		}
-	}, [isCurrentPageSitePage, currentSiteFromUrl, siteStore]);
+	}, [pathname, isCurrentPageSitePage, currentSiteFromUrl, siteStore]);
 
 	if (!siteStore) return null;
 
